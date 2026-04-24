@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚗 Silk Road by Tesla | Ming & Daughter 2026</title>
+<style>
+  :root {
+    --dark:#1a1a2e; --mid:#16213e; --accent:#e94560;
+    --gold:#f5a623; --light:#f8f9fa; --grey:#6c757d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f0f2f5;color:#2c3e50}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);
+    color:white;text-align:center;padding:70px 20px 55px;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=1400&q=60')
+    center/cover no-repeat;opacity:0.15}
+  .hero-content{position:relative;z-index:1}
+  .hero-tag{background:var(--accent);color:white;display:inline-block;
+    padding:5px 16px;border-radius:20px;font-size:12px;font-weight:700;
+    letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px}
+  .hero h1{font-size:clamp(30px,6vw,58px);font-weight:900;line-height:1.1;margin-bottom:14px}
+  .hero h1 span{color:var(--gold)}
+  .hero-sub{font-size:16px;opacity:0.85;margin-bottom:10px;line-height:1.6}
+  .hero-sub2{font-size:14px;opacity:0.65;margin-bottom:36px}
+  .hero-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .stat-pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);
+    border-radius:30px;padding:12px 24px;backdrop-filter:blur(4px)}
+  .stat-pill .val{font-size:24px;font-weight:900;color:var(--gold);display:block}
+  .stat-pill .lbl{font-size:11px;opacity:0.7;text-transform:uppercase;letter-spacing:0.5px}
+
+  /* Route strip */
+  .route-strip{background:white;padding:18px 20px;border-bottom:1px solid #eee;overflow-x:auto}
+  .route-inner{display:flex;align-items:center;min-width:700px;max-width:1100px;margin:0 auto}
+  .route-stop{text-align:center;flex:1}
+  .route-dot{width:13px;height:13px;border-radius:50%;margin:0 auto 5px;box-shadow:0 2px 6px rgba(0,0,0,0.2)}
+  .route-label{font-size:11px;font-weight:600;color:#2c3e50}
+  .route-arrow{flex:0.4;text-align:center;color:#ccc;font-size:20px;font-weight:300}
+
+  /* Nav */
+  .phase-nav{background:var(--dark);padding:0 20px;position:sticky;top:0;z-index:100;
+    overflow-x:auto;white-space:nowrap;display:flex;align-items:center}
+  .phase-nav a{color:rgba(255,255,255,0.55);text-decoration:none;font-size:12.5px;
+    font-weight:500;padding:14px 14px;border-bottom:3px solid transparent;
+    transition:all 0.2s;display:inline-block}
+  .phase-nav a:hover{color:white;border-bottom-color:var(--accent)}
+
+  /* Gallery */
+  .gallery-section{max-width:1100px;margin:30px auto;padding:0 20px}
+  .gallery-section h2{font-size:22px;font-weight:800;color:var(--dark);
+    margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid var(--accent)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .gallery-item{position:relative;border-radius:10px;overflow:hidden;
+    aspect-ratio:4/3;cursor:pointer}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+  .gallery-item:hover img{transform:scale(1.06)}
+  .gallery-caption{position:absolute;bottom:0;left:0;right:0;
+    background:linear-gradient(transparent,rgba(0,0,0,0.75));
+    color:white;padding:20px 10px 8px;font-size:11px;line-height:1.4}
+  .gallery-caption strong{font-size:12px}
+  .gallery-caption span{opacity:0.8}
+
+  /* Warnings */
+  .warnings{max-width:1100px;margin:24px auto;padding:0 20px}
+  .warn-title{font-size:16px;font-weight:700;color:#c0392b;margin-bottom:12px;
+    display:flex;align-items:center;gap:8px}
+  .warn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .warn-card{background:#fff5f5;border:1px solid #fcc;border-left:4px solid #e74c3c;
+    border-radius:8px;padding:14px 16px}
+  .warn-card h4{color:#c0392b;font-size:13px;margin-bottom:6px}
+  .warn-card p{font-size:12px;color:#555;line-height:1.5}
+
+  /* Phases */
+  .phases{max-width:1100px;margin:0 auto;padding:20px}
+  .phase{margin-bottom:36px;background:white;border-radius:14px;
+    overflow:hidden;box-shadow:0 3px 16px rgba(0,0,0,0.08)}
+  .phase-banner{height:180px;background-size:cover;background-position:center;position:relative}
+  .phase-banner-overlay{position:absolute;inset:0;display:flex;flex-direction:column;
+    justify-content:space-between;padding:18px 22px}
+  .phase-banner-content{display:flex;align-items:center;gap:14px;color:white}
+  .phase-emoji{font-size:36px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3))}
+  .phase-name{font-size:20px;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,0.4)}
+  .phase-sub{font-size:13px;opacity:0.9;margin-top:3px;text-shadow:0 1px 3px rgba(0,0,0,0.4)}
+  .phase-days-badge{margin-left:auto;background:rgba(255,255,255,0.25);
+    border:1px solid rgba(255,255,255,0.4);border-radius:20px;
+    padding:5px 14px;font-size:12px;font-weight:700;color:white;white-space:nowrap;
+    backdrop-filter:blur(4px)}
+  .photo-credit{color:rgba(255,255,255,0.6);font-size:10px;text-align:right}
+  .day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:10px;padding:14px;background:#f8f9fa}
+  .day-card{background:white;border-radius:8px;padding:13px;border-top:3px solid #ccc;
+    box-shadow:0 1px 5px rgba(0,0,0,0.05);transition:transform 0.15s,box-shadow 0.15s}
+  .day-card:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,0.1)}
+  .day-title{font-size:12.5px;font-weight:700;margin-bottom:8px;line-height:1.3}
+  .day-card ul{list-style:none;padding:0}
+  .day-card li{font-size:11px;color:#555;padding:2.5px 0;line-height:1.4;
+    border-bottom:1px solid #f5f5f5}
+  .day-card li:last-child{border-bottom:none}
+  .day-card li.kid{color:#e67e22;font-weight:600}
+  .day-card li.warn{color:#c0392b;font-weight:600}
+  .day-card li.charge{color:#27ae60}
+  .day-card li.drive{color:#2980b9}
+  .day-card li.stay{color:#8e44ad}
+
+  /* Budget */
+  .budget-section{max-width:1100px;margin:0 auto 36px;padding:0 20px}
+  .section-title{font-size:22px;font-weight:800;color:var(--dark);
+    margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid var(--gold)}
+  .budget-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+  .budget-card{background:white;border-radius:10px;padding:16px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.06);text-align:center}
+  .budget-card .cat{font-size:12px;color:var(--grey);margin-bottom:6px;
+    text-transform:uppercase;letter-spacing:0.5px}
+  .budget-card .range{font-size:17px;font-weight:800;color:var(--dark)}
+  .budget-total{background:linear-gradient(135deg,var(--dark),var(--mid));
+    color:white;border-radius:12px;padding:24px;text-align:center;margin-top:12px}
+  .budget-total .tot-label{font-size:13px;opacity:0.7;margin-bottom:6px}
+  .budget-total .tot-val{font-size:36px;font-weight:900;color:var(--gold)}
+  .budget-total .tot-cny{font-size:15px;opacity:0.75;margin-top:6px}
+
+  /* Checklist */
+  .checklist-section{max-width:1100px;margin:0 auto 36px;padding:0 20px}
+  .checklist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+  .checklist-card{background:white;border-radius:10px;padding:18px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+  .checklist-card h3{font-size:14px;font-weight:700;color:var(--dark);
+    margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #f0f0f0}
+  .checklist-card ul{list-style:none}
+  .checklist-card li{font-size:12.5px;color:#444;padding:5px 0;
+    border-bottom:1px solid #f8f8f8;display:flex;align-items:flex-start;gap:8px}
+  .checklist-card li::before{content:'☐';color:var(--accent);font-size:14px;flex-shrink:0;margin-top:1px}
+  .checklist-card li:last-child{border-bottom:none}
+
+  /* Footer */
+  .footer{background:var(--dark);color:rgba(255,255,255,0.5);
+    text-align:center;padding:36px 20px;font-size:12px}
+  .footer strong{color:var(--gold)}
+  .footer .heart{color:var(--accent)}
+
+
+  /* ── Progress Tracker ── */
+  .tracker-section{max-width:1100px;margin:0 auto 36px;padding:0 20px}
+  .tracker-hero{background:linear-gradient(135deg,#1a1a2e,#0f3460);border-radius:14px;
+    padding:28px 30px;color:white;margin-bottom:20px;position:relative;overflow:hidden}
+  .tracker-hero::before{content:'🚗';position:absolute;right:24px;top:50%;
+    transform:translateY(-50%);font-size:64px;opacity:0.15}
+  .tracker-hero h2{font-size:22px;font-weight:800;margin-bottom:6px}
+  .tracker-hero p{font-size:13px;opacity:0.75;margin-bottom:18px}
+  .master-bar-wrap{background:rgba(255,255,255,0.15);border-radius:20px;height:14px;overflow:hidden}
+  .master-bar{height:100%;border-radius:20px;background:linear-gradient(90deg,#f5a623,#e94560);
+    transition:width 0.5s ease;min-width:4px}
+  .master-stats{display:flex;gap:20px;margin-top:12px;flex-wrap:wrap}
+  .master-stat{font-size:12px;opacity:0.8}
+  .master-stat strong{color:#f5a623;font-size:16px;display:block}
+
+  .tracker-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .tracker-group{background:white;border-radius:12px;overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,0.07)}
+  .tg-header{padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;
+    user-select:none}
+  .tg-header:hover{filter:brightness(0.95)}
+  .tg-emoji{font-size:20px}
+  .tg-title{font-size:14px;font-weight:700;color:white;flex:1}
+  .tg-badge{background:rgba(255,255,255,0.25);border-radius:12px;
+    padding:2px 10px;font-size:11px;font-weight:700;color:white;white-space:nowrap}
+  .tg-bar-wrap{height:4px;background:rgba(255,255,255,0.3)}
+  .tg-bar{height:100%;background:rgba(255,255,255,0.8);transition:width 0.4s ease}
+  .tg-body{padding:10px 14px 14px}
+  .tg-body.collapsed{display:none}
+
+  .task-item{display:flex;align-items:flex-start;gap:10px;padding:7px 6px;
+    border-radius:6px;cursor:pointer;transition:background 0.15s;
+    border-bottom:1px solid #f5f5f5}
+  .task-item:last-child{border-bottom:none}
+  .task-item:hover{background:#f8f9fa}
+  .task-cb{width:18px;height:18px;border:2px solid #ddd;border-radius:4px;
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    transition:all 0.2s;margin-top:1px}
+  .task-item.done .task-cb{background:#27ae60;border-color:#27ae60}
+  .task-item.done .task-cb::after{content:'✓';color:white;font-size:11px;font-weight:700}
+  .task-item.done .task-text{text-decoration:line-through;color:#aaa}
+  .task-text{font-size:12.5px;color:#444;line-height:1.4;flex:1}
+  .task-deadline{font-size:10px;color:#e67e22;font-weight:600;
+    background:#fff3e0;border-radius:4px;padding:1px 6px;white-space:nowrap;margin-top:2px}
+  .task-urgent{font-size:10px;color:#e74c3c;font-weight:700;
+    background:#fff5f5;border-radius:4px;padding:1px 6px;white-space:nowrap;margin-top:2px}
+  .task-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+
+  .confetti-msg{display:none;text-align:center;padding:20px;
+    font-size:18px;font-weight:700;color:#27ae60}
+
+  @media(max-width:600px){
+    .hero{padding:50px 16px 36px}
+    .day-grid{grid-template-columns:1fr}
+    .phase-banner{height:140px}
+    .phase-name{font-size:16px}
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">🗺️ Family Road Trip · Summer 2026</div>
+    <h1>Silk Road by <span>Tesla</span> ⚡</h1>
+    <p class="hero-sub">Hangzhou → Xi'an → Dunhuang → Urumqi → Central Asia → Caucasus → Turkey → Europe</p>
+    <p class="hero-sub2">Ming &amp; Daughter (age 10) · Tesla Model Y · June – August 2026</p>
+    <div class="hero-stats">
+      <div class="stat-pill"><span class="val">90</span><span class="lbl">Days</span></div>
+      <div class="stat-pill"><span class="val">~14,500</span><span class="lbl">Kilometres</span></div>
+      <div class="stat-pill"><span class="val">12+</span><span class="lbl">Countries</span></div>
+      <div class="stat-pill"><span class="val">~¥145,000</span><span class="lbl">Budget Est.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Route strip -->
+<div class="route-strip">
+  <div class="route-inner"><div class="route-stop">
+      <div class="route-dot" style="background:#e74c3c"></div>
+      <div class="route-label">Hangzhou</div>
+    </div><div class="route-arrow">›</div><div class="route-stop">
+      <div class="route-dot" style="background:#e74c3c"></div>
+      <div class="route-label">Xi'an</div>
+    </div><div class="route-arrow">›</div><div class="route-stop">
+      <div class="route-dot" style="background:#e74c3c"></div>
+      <div class="route-label">Dunhuang</div>
+    </div><div class="route-arrow">›</div><div class="route-stop">
+      <div class="route-dot" style="background:#e74c3c"></div>
+      <div class="route-label">Urumqi</div>
+    </div><div class="route-arrow">›</div><div class="route-stop">
+      <div class="route-dot" style="background:#e67e22"></div>
+      <div class="route-label">Almaty</div>
+    </div><div class="route-arrow">›</div><div class="route-stop">
+      <div class="route-dot" style="background:#f39c12"></div>
+      <div class="route-label">Tashkent</div>
+    </div><div class="route-arrow">›</div><div class="route-stop">
+      <div class="route-dot" style="background:#1abc9c"></div>
+      <div class="route-label">Aktau</div>
+    </div><div class="route-arrow">›</div><div class="route-stop">
+      <div class="route-dot" style="background:#27ae60"></div>
+      <div class="route-label">Baku</div>
+    </div><div class="route-arrow">›</div><div class="route-stop">
+      <div class="route-dot" style="background:#27ae60"></div>
+      <div class="route-label">Tbilisi</div>
+    </div><div class="route-arrow">›</div><div class="route-stop">
+      <div class="route-dot" style="background:#2980b9"></div>
+      <div class="route-label">Istanbul</div>
+    </div><div class="route-arrow">›</div><div class="route-stop">
+      <div class="route-dot" style="background:#8e44ad"></div>
+      <div class="route-label">Budapest</div>
+    </div><div class="route-arrow">›</div><div class="route-stop">
+      <div class="route-dot" style="background:#c0392b"></div>
+      <div class="route-label">Paris</div>
+    </div></div>
+</div>
+
+<!-- Nav -->
+<nav class="phase-nav">
+  <a href="#china">🇨🇳 China</a><a href="#kaz1">🇰🇿 Kazakhstan</a><a href="#uzb">🇺🇿 Uzbekistan</a><a href="#caspian">⛴️ Caspian Crossing</a><a href="#caucasus">🏔️ Caucasus</a><a href="#turkey">🇹🇷 Turkey</a><a href="#eeurope">🏰 Eastern Europe</a><a href="#weurope">🗼 Western Europe</a>
+  <a href="#tracker">🎯 Tracker</a>
+  <a href="#gallery">📸 Gallery</a>
+  <a href="#budget">💰 Budget</a>
+  <a href="#checklist">✅ Checklist</a>
+</nav>
+
+<!-- Warnings -->
+<div class="warnings">
+  <div class="warn-title">⚠️ Critical Planning Notes</div>
+  <div class="warn-grid">
+    <div class="warn-card">
+      <h4>🚫 Iran Route Blocked</h4>
+      <p>Tesla is American-made — Iran bans American vehicles. The Turkmenistan-Iran route is NOT viable. Must take the Caspian Sea ferry instead.</p>
+    </div>
+    <div class="warn-card">
+      <h4>⛴️ Azerbaijan Borders</h4>
+      <p>Azerbaijan land/sea borders may still be restricted in June 2026. Plan to ship the Tesla as cargo from Aktau and fly separately to Baku to collect it.</p>
+    </div>
+    <div class="warn-card">
+      <h4>🔋 Kazakhstan Dead Zone</h4>
+      <p>Aktobe → Aktau: ~450 km with NO fast chargers. Charge to 100% in Aktobe. Carry portable charger. Budget 3 days for this section.</p>
+    </div>
+    <div class="warn-card">
+      <h4>⚡ GB/T Adapter — Critical</h4>
+      <p>Your Chinese Tesla uses GB/T. Buy a GB/T → CCS2 active DC adapter (WUFEN or Setec brand) before departure. Essential for Georgia, Turkey &amp; Europe.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Gallery -->
+<div class="gallery-section" id="gallery">
+  <h2>📸 Places We'll Visit</h2>
+  <div class="gallery-grid">
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1608037521244-f1c6c7635194?w=600&q=80" alt="Terracotta Warriors" loading="lazy">
+    <div class="gallery-caption">
+      <strong>Terracotta Warriors</strong><br><span>Xi'an, China</span>
+    </div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="Zhangye Rainbow Mountains" loading="lazy">
+    <div class="gallery-caption">
+      <strong>Zhangye Rainbow Mountains</strong><br><span>Gansu, China</span>
+    </div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=600&q=80" alt="Mingsha Sand Dunes" loading="lazy">
+    <div class="gallery-caption">
+      <strong>Mingsha Sand Dunes</strong><br><span>Dunhuang, China</span>
+    </div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=600&q=80" alt="Registan Square" loading="lazy">
+    <div class="gallery-caption">
+      <strong>Registan Square</strong><br><span>Samarkand, Uzbekistan</span>
+    </div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?w=600&q=80" alt="Bukhara Old City" loading="lazy">
+    <div class="gallery-caption">
+      <strong>Bukhara Old City</strong><br><span>Bukhara, Uzbekistan</span>
+    </div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?w=600&q=80" alt="Hot Air Balloons" loading="lazy">
+    <div class="gallery-caption">
+      <strong>Hot Air Balloons</strong><br><span>Cappadocia, Turkey</span>
+    </div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=600&q=80" alt="Hagia Sophia" loading="lazy">
+    <div class="gallery-caption">
+      <strong>Hagia Sophia</strong><br><span>Istanbul, Turkey</span>
+    </div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1565008576549-57569a49371d?w=600&q=80" alt="Old Town Tbilisi" loading="lazy">
+    <div class="gallery-caption">
+      <strong>Old Town Tbilisi</strong><br><span>Georgia</span>
+    </div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Bran Castle" loading="lazy">
+    <div class="gallery-caption">
+      <strong>Bran Castle</strong><br><span>Romania</span>
+    </div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1541849546-216549ae216d?w=600&q=80" alt="Budapest Parliament" loading="lazy">
+    <div class="gallery-caption">
+      <strong>Budapest Parliament</strong><br><span>Hungary</span>
+    </div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Swiss Alps" loading="lazy">
+    <div class="gallery-caption">
+      <strong>Swiss Alps</strong><br><span>Switzerland</span>
+    </div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Eiffel Tower" loading="lazy">
+    <div class="gallery-caption">
+      <strong>Eiffel Tower</strong><br><span>Paris, France</span>
+    </div>
+  </div></div>
+</div>
+
+<!-- Phase sections -->
+<div class="phases">
+    <section class="phase" id="china">
+      <div class="phase-banner" style="background-image:url('https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=1200&q=80')">
+        <div class="phase-banner-overlay" style="background:linear-gradient(to right, #e74c3cee, #e74c3c88)">
+          <div class="phase-banner-content">
+            <span class="phase-emoji">🇨🇳</span>
+            <div>
+              <div class="phase-name">Phase 1 · China</div>
+              <div class="phase-sub">Hangzhou → Xi'an → Dunhuang → Urumqi · ~4,200 km</div>
+            </div>
+            <div class="phase-days-badge">Days 1–14</div>
+          </div>
+          <div class="photo-credit">📷 Dunhuang Mingsha Dunes</div>
+        </div>
+      </div>
+      <div class="day-grid"><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 1 (June 1, Mon): Hangzhou → Hefei</div>
+      <ul><li class="drive">🚗 Distance: ~460 km | Drive time: ~5 hrs</li><li>Route: G56 → G50 expressway</li><li class="charge">⚡ Charging: Tesla Supercharger in Hefei</li><li class="stay">🏨 Stay: Hefei city hotel</li><li>Highlight: Easy first day, settle into road trip rhythm</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 2 (June 2, Tue): Hefei → Zhengzhou</div>
+      <ul><li class="drive">🚗 Distance: ~480 km | Drive time: ~5.5 hrs</li><li>Route: G40 → G30 expressway</li><li class="charge">⚡ Charging: Tesla Supercharger in Zhengzhou</li><li class="stay">🏨 Stay: Zhengzhou city hotel</li><li class="kid">⭐ Kid highlight: Shaolin Temple area (if time permits, or save for return trip)</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 3 (June 3, Wed): Zhengzhou → Xi'an</div>
+      <ul><li class="drive">🚗 Distance: ~480 km | Drive time: ~5 hrs</li><li>Route: G30 expressway</li><li class="charge">⚡ Charging: Tesla Supercharger in Xi'an</li><li class="stay">🏨 Stay: Xi'an city hotel (near city wall area)</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 4 (June 4, Thu): Xi'an — REST DAY</div>
+      <ul><li>No driving</li><li class="kid">⭐ Kid highlights:</li><li>Terracotta Warriors (book tickets in advance!) — the "army" is mind-blowing for a 10-year-old</li><li>City Wall bike ride — rent tandem bikes and cycle the 14km wall</li><li>Muslim Quarter street food: lamb skewers, roujiamo (Chinese "hamburger"), pomegranate juice</li><li class="stay">🏨 Stay: Xi'an</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 5 (June 5, Fri): Xi'an → Tianshui</div>
+      <ul><li class="drive">🚗 Distance: ~350 km | Drive time: ~4 hrs</li><li>Route: G30 expressway</li><li class="charge">⚡ Charging: Tesla Supercharger in Tianshui</li><li class="stay">🏨 Stay: Tianshui hotel</li><li class="kid">⭐ Kid highlight: Maiji Mountain Grottoes — Buddhist cave art carved into a cliff face</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 6 (June 6, Sat): Tianshui → Lanzhou</div>
+      <ul><li class="drive">🚗 Distance: ~340 km | Drive time: ~4 hrs</li><li>Route: G30 expressway</li><li class="charge">⚡ Charging: Tesla Supercharger in Lanzhou (V4 available)</li><li class="stay">🏨 Stay: Lanzhou hotel</li><li class="kid">⭐ Kid highlight: Yellow River cable car ride, Lanzhou beef noodle lunch (the original!)</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 7 (June 7, Sun): Lanzhou → Zhangye</div>
+      <ul><li class="drive">🚗 Distance: ~510 km | Drive time: ~5.5 hrs</li><li>Route: G30 expressway through Hexi Corridor</li><li class="charge">⚡ Charging: Tesla Supercharger in Wuwei (midway stop), then Zhangye</li><li class="stay">🏨 Stay: Zhangye hotel</li><li>Note: Entering the Hexi Corridor — landscape transforms dramatically</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 8 (June 8, Mon): Zhangye — HALF DAY</div>
+      <ul><li>Morning: Zhangye Danxia Rainbow Mountains (arrive early for best colors!)</li><li>Shuttle bus between viewpoints; Viewpoints 1 and 4 are most spectacular</li><li>Hot air balloon rides available (tethered, child-friendly)</li><li class="drive">🚗 Afternoon: Drive to Jiayuguan</li><li class="drive">🚗 Distance: ~230 km | Drive time: ~2.5 hrs</li><li class="charge">⚡ Charging: Tesla Supercharger in Jiayuguan</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 9 (June 9, Tue): Jiayuguan → Dunhuang</div>
+      <ul><li class="drive">🚗 Distance: ~370 km | Drive time: ~4 hrs</li><li>Route: G30 → G3011</li><li class="charge">⚡ Charging: Tesla Supercharger at Dunhuang Sun Spring Hotel</li><li class="stay">🏨 Stay: Dunhuang hotel</li><li>Evening: Shazhou Night Market — try apricot peel tea and local noodles</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 10 (June 10, Wed): Dunhuang — REST DAY</div>
+      <ul><li>Morning: Mogao Caves (BOOK 30 DAYS IN ADVANCE via Trip.com)</li><li>Standard ticket includes 2 immersive dome films (kids love these!) + 8 caves</li><li>Bring a small flashlight for the caves</li><li>Late afternoon/sunset: Mingsha Mountain & Crescent Moon Spring</li><li>Camel riding (~100 RMB), sand sliding, sand boots essential</li><li>Visit at sunset (7-8 PM) to avoid midday heat</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 11 (June 11, Thu): Dunhuang → Hami</div>
+      <ul><li class="drive">🚗 Distance: ~400 km | Drive time: ~4.5 hrs</li><li>Route: G30 expressway — entering Xinjiang!</li><li class="charge">⚡ Charging: Tesla Supercharger in Hami (Huayu Hotel)</li><li class="stay">🏨 Stay: Hami hotel</li><li>Note: Xinjiang uses Beijing time but sunrise/sunset is ~2 hours later. Adjust schedule.</li><li class="kid">⭐ Kid highlight: Hami melons — the sweetest in China!</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 12 (June 12, Fri): Hami → Turpan</div>
+      <ul><li class="drive">🚗 Distance: ~400 km | Drive time: ~4.5 hrs</li><li class="charge">⚡ Charging: Tesla Supercharger in Turpan/Shanshan</li><li class="stay">🏨 Stay: Turpan hotel</li><li class="warn">⚠️ WARNING: Turpan is one of the hottest places on Earth in summer (45°C+). Stay in AC, explore only early morning or evening.</li><li class="kid">⭐ Kid highlight: Flaming Mountains (yes, from Journey to the West!), Karez underground irrigation channels</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 13 (June 13, Sat): Turpan → Urumqi</div>
+      <ul><li class="drive">🚗 Distance: ~190 km | Drive time: ~2.5 hrs</li><li class="charge">⚡ Charging: Tesla Supercharger in Urumqi (multiple locations)</li><li class="stay">🏨 Stay: Urumqi hotel</li><li>Afternoon: Grand Bazaar — carpets, dried fruits, jade; great for souvenir shopping</li><li class="kid">⭐ Kid highlight: Xinjiang Regional Museum — mummies and Silk Road artifacts</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e74c3c">
+      <div class="day-title" style="color:#e74c3c">Day 14 (June 14, Sun): Urumqi → Khorgos Border</div>
+      <ul><li class="drive">🚗 Distance: ~670 km | Drive time: ~7 hrs (LONG DAY — consider splitting)</li><li class="drive">🚗 Option A: Drive straight through (start very early)</li><li>Option B (recommended): Stop in Usu or Bole overnight, cross border next morning</li><li class="charge">⚡ Charging: Tesla Supercharger in Usu, Bole, and Horgos (westernmost Supercharger in China!)</li><li>BORDER CROSSING: Nur Zholy (KZ) / Khorgos (CN)</li><li>Open: 10:00–18:00 (Beijing time) / 08:00–16:00 (Almaty time)</li></ul>
+    </div></div>
+    </section>
+    <section class="phase" id="kaz1">
+      <div class="phase-banner" style="background-image:url('https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?w=1200&q=80')">
+        <div class="phase-banner-overlay" style="background:linear-gradient(to right, #e67e22ee, #e67e2288)">
+          <div class="phase-banner-content">
+            <span class="phase-emoji">🇰🇿</span>
+            <div>
+              <div class="phase-name">Phase 2 · Kazakhstan</div>
+              <div class="phase-sub">Almaty → Shymkent · Silk Road bazaars</div>
+            </div>
+            <div class="phase-days-badge">Days 15–19</div>
+          </div>
+          <div class="photo-credit">📷 Almaty, Kazakhstan</div>
+        </div>
+      </div>
+      <div class="day-grid"><div class="day-card" style="border-top:3px solid #e67e22">
+      <div class="day-title" style="color:#e67e22">Day 15 (June 15, Mon): Khorgos → Almaty</div>
+      <ul><li class="drive">🚗 Distance: ~330 km | Drive time: ~4 hrs</li><li class="charge">⚡ Charging: Multiple stations in Almaty (evPoint.kz, CCS2+GB/T)</li><li class="stay">🏨 Stay: Almaty hotel</li><li class="kid">⭐ Kid highlight: Almaty is a beautiful, green city. Cable car up to Kok-Tobe hill for panoramic views. Green Bazaar for dried fruits and nuts.</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e67e22">
+      <div class="day-title" style="color:#e67e22">Day 16 (June 16, Tue): Almaty — REST DAY</div>
+      <ul><li>Big Almaty Lake (stunning turquoise alpine lake, 30 min drive)</li><li>Medeu ice skating rink (outdoor, at 1,691m altitude — world's highest!)</li><li>Shymbulak ski resort cable car (mountain views even in summer)</li><li class="stay">🏨 Stay: Almaty</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e67e22">
+      <div class="day-title" style="color:#e67e22">Day 17 (June 17, Wed): Almaty → Taraz</div>
+      <ul><li class="drive">🚗 Distance: ~490 km | Drive time: ~5.5 hrs</li><li>Route: M39 highway</li><li class="charge">⚡ Charging: Stations in Korday and Taraz</li><li class="stay">🏨 Stay: Taraz hotel</li><li class="kid">⭐ Kid highlight: Aisha Bibi Mausoleum — beautiful 12th-century Silk Road monument</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e67e22">
+      <div class="day-title" style="color:#e67e22">Day 18 (June 18, Thu): Taraz → Shymkent</div>
+      <ul><li class="drive">🚗 Distance: ~200 km | Drive time: ~2.5 hrs</li><li class="charge">⚡ Charging: Stations in Shymkent</li><li class="stay">🏨 Stay: Shymkent hotel</li><li>Afternoon: Explore Shymkent — it's Kazakhstan's 3rd largest city, surprisingly vibrant</li><li class="kid">⭐ Kid highlight: Shymkent Zoo, Central Park</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #e67e22">
+      <div class="day-title" style="color:#e67e22">Day 19 (June 19, Fri): Shymkent → Tashkent (Uzbekistan)</div>
+      <ul><li class="drive">🚗 Distance: ~130 km | Drive time: ~2 hrs (+ border crossing)</li><li>Border: Zhibek Zholy / Gisht-Kuprik (or Navoi/Kaplanbek alternative)</li><li>Budget 2-4 hours for border procedures</li><li class="charge">⚡ Charging: Excellent in Tashkent (TokBor network, GB/T native!)</li><li class="stay">🏨 Stay: Tashkent hotel</li></ul>
+    </div></div>
+    </section>
+    <section class="phase" id="uzb">
+      <div class="phase-banner" style="background-image:url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=1200&q=80')">
+        <div class="phase-banner-overlay" style="background:linear-gradient(to right, #f39c12ee, #f39c1288)">
+          <div class="phase-banner-content">
+            <span class="phase-emoji">🇺🇿</span>
+            <div>
+              <div class="phase-name">Phase 3 · Uzbekistan</div>
+              <div class="phase-sub">Tashkent · Samarkand · Bukhara · Khiva</div>
+            </div>
+            <div class="phase-days-badge">Days 19–27</div>
+          </div>
+          <div class="photo-credit">📷 Registan Square, Samarkand</div>
+        </div>
+      </div>
+      <div class="day-grid"><div class="day-card" style="border-top:3px solid #f39c12">
+      <div class="day-title" style="color:#f39c12">Day 20 (June 20, Sat): Tashkent — REST DAY</div>
+      <ul><li>Chorsu Bazaar — one of Central Asia's greatest markets (under a massive blue dome)</li><li>Amir Timur Square and Museum</li><li>Tashkent Metro — one of the world's most beautiful subway systems (each station is unique art)</li><li class="kid">⭐ Kid highlight: Tashkent Land amusement park, Aquapark</li><li class="stay">🏨 Stay: Tashkent</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #f39c12">
+      <div class="day-title" style="color:#f39c12">Day 21 (June 21, Sun): Tashkent → Samarkand</div>
+      <ul><li class="drive">🚗 Distance: ~300 km | Drive time: ~4 hrs (or take the Afrosiyob high-speed train and drive car separately — but with your own car, just drive)</li><li class="charge">⚡ Charging: TokBor fast chargers along the route and in Samarkand</li><li class="stay">🏨 Stay: Samarkand boutique hotel (many beautiful options in the Old Town)</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #f39c12">
+      <div class="day-title" style="color:#f39c12">Day 22 (June 22, Mon): Samarkand — REST DAY 1</div>
+      <ul><li>Registan Square — the most iconic Silk Road sight. Three massive madrasahs facing each other. Evening light show!</li><li>Ulugbek Observatory — 15th-century astronomical instrument, great "science stop" for kids</li><li>Siyob Bazaar — try Samarkand Non (the famous heavy bread) and local halva</li><li class="kid">⭐ Kid highlight: Konigil Tourist Village — silk paper-making workshop, traditional bread baking in clay ovens</li><li class="stay">🏨 Stay: Samarkand</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #f39c12">
+      <div class="day-title" style="color:#f39c12">Day 23 (June 23, Tue): Samarkand — REST DAY 2</div>
+      <ul><li>Shah-i-Zinda necropolis — the "Avenue of Mausoleums," stunning tilework</li><li>Bibi-Khanym Mosque</li><li class="stay">🏨 Afternoon: Swimming pool at hotel (it will be HOT — 35-40°C)</li><li class="stay">🏨 Stay: Samarkand</li><li class="warn">⚠️ HEAT WARNING: June in Uzbekistan is very hot. Plan outdoor activities for early morning (before 10 AM) and evening (after 5 PM). Rest indoors during midday.</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #f39c12">
+      <div class="day-title" style="color:#f39c12">Day 24 (June 24, Wed): Samarkand → Bukhara</div>
+      <ul><li class="drive">🚗 Distance: ~270 km | Drive time: ~3.5 hrs</li><li class="charge">⚡ Charging: TokBor stations along the route</li><li class="stay">🏨 Stay: Bukhara Old Town hotel/guesthouse</li><li>Evening: Lyabi-Hauz Plaza — dinner by the ancient pond, watch the ducks</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #f39c12">
+      <div class="day-title" style="color:#f39c12">Day 25 (June 25, Thu): Bukhara — REST DAY</div>
+      <ul><li>The Ark Fortress — kids can "storm" the massive walls</li><li>Poi Kalyan complex — the great minaret and mosque</li><li>Bukhara Puppet Theatre — shows and workshops near Lyabi-Hauz</li><li>Samani Park — Ferris wheel, lake, playground near the ancient Samanid Mausoleum</li><li>Trading domes (covered bazaars) — buy silk scarves, ceramics, miniature paintings</li><li class="kid">⭐ Kid highlight: Camel photos at the Ark entrance, puppet workshop</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #f39c12">
+      <div class="day-title" style="color:#f39c12">Day 26 (June 26, Fri): Bukhara → Khiva</div>
+      <ul><li class="drive">🚗 Distance: ~450 km | Drive time: ~5.5 hrs (long day through the Kyzylkum Desert)</li><li class="charge">⚡ Charging: Charge fully in Bukhara. Check for stations in Turtkul. Charge in Khiva/Urgench.</li><li class="stay">🏨 Stay: Khiva guesthouse inside Ichan-Kala (the walled inner city)</li><li>Note: This is a desert drive. Carry extra water. Start early to avoid afternoon heat.</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #f39c12">
+      <div class="day-title" style="color:#f39c12">Day 27 (June 27, Sat): Khiva — REST DAY</div>
+      <ul><li>Ichan-Kala walled city — a compact, car-free maze that feels like a movie set</li><li>Walk the city walls — "fortress" feel that sparks kids' imaginations</li><li>Kalta Minor Minaret — the iconic fat turquoise tower</li><li>Shivit Osh cooking class — make green noodles (dill-infused) together!</li><li>Street puppeteers in the Ichan-Kala</li><li class="kid">⭐ Kid highlight: The entire walled city is like a giant playground/castle</li></ul>
+    </div></div>
+    </section>
+    <section class="phase" id="caspian">
+      <div class="phase-banner" style="background-image:url('https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=1200&q=80')">
+        <div class="phase-banner-overlay" style="background:linear-gradient(to right, #1abc9cee, #1abc9c88)">
+          <div class="phase-banner-content">
+            <span class="phase-emoji">⛴️</span>
+            <div>
+              <div class="phase-name">Phase 4 · Caspian Crossing</div>
+              <div class="phase-sub">Aktau → Baku · The hardest section</div>
+            </div>
+            <div class="phase-days-badge">Days 28–35</div>
+          </div>
+          <div class="photo-credit">📷 Caspian Sea, Kazakhstan</div>
+        </div>
+      </div>
+      <div class="day-grid"><div class="day-card" style="border-top:3px solid #1abc9c">
+      <div class="day-title" style="color:#1abc9c">Day 28 (June 28, Sun): Khiva → Nukus (Uzbekistan)</div>
+      <ul><li class="drive">🚗 Distance: ~200 km | Drive time: ~3 hrs</li><li class="charge">⚡ Charging: Stations in Nukus</li><li class="stay">🏨 Stay: Nukus hotel</li><li class="kid">⭐ Kid highlight: Savitsky Museum — called the "Louvre of the Steppe," surprisingly world-class art collection</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #1abc9c">
+      <div class="day-title" style="color:#1abc9c">Day 29 (June 29, Mon): Nukus → Kungrad → Beyneu (Kazakhstan)</div>
+      <ul><li class="drive">🚗 Distance: ~400 km | Drive time: ~5.5 hrs</li><li>Border crossing: Uzbekistan → Kazakhstan (Kungrad area)</li><li class="charge">⚡ CRITICAL: Charge to 100% before leaving Nukus. The stretch through Karakalpakstan and into Western Kazakhstan has very limited charging.</li><li class="charge">⚡ Charging strategy: Use portable charger at hotel if needed</li><li class="stay">🏨 Stay: Beyneu (basic accommodation)</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #1abc9c">
+      <div class="day-title" style="color:#1abc9c">Day 30 (June 30, Tue): Beyneu → Aktau</div>
+      <ul><li class="drive">🚗 Distance: ~450 km | Drive time: ~5.5 hrs</li><li class="charge">⚡ CRITICAL CHARGING GAP: This is the "dead zone." No confirmed fast chargers between Beyneu and Aktau.</li><li>Strategy: Must have charged to 100% in Beyneu (even if overnight trickle charge). The Model Y Long Range should just barely make this on a full charge at moderate speed (100 km/h).</li><li>Alternative: If range anxiety is too high, arrange a portable generator or find industrial 380V outlets at truck stops along the way.</li><li class="stay">🏨 Stay: Aktau hotel</li><li>Charge immediately upon arrival in Aktau</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #1abc9c">
+      <div class="day-title" style="color:#1abc9c">Day 31 (July 1, Wed): Aktau — FERRY PREPARATION</div>
+      <ul><li class="drive">🚗 Drive to Kuryk Port (90 km south of Aktau)</li><li>Meet your pre-arranged local agent/fixer (contact in advance!)</li><li>Recommended fixers: Ilgar (+7 707 292 9955) or Emile (+7 771 812 2422)</li><li>They handle paperwork and car loading</li><li>Visit notary in Aktau to create Russian-language Power of Attorney for the agent</li><li>Drop car at Kuryk Port (radiation control, weighing, port fees ~30,000 KZT)</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #1abc9c">
+      <div class="day-title" style="color:#1abc9c">Day 35 (July 5, Sat): Collect Car at Alat Port</div>
+      <ul><li>Car arrives at Alat Port (75 km south of Baku)</li><li>Taxi from Baku (~25-35 AZN via Yandex.Go)</li><li>Pay freight fee ($360-400 USD) and port fees (~$110 USD) at ASCO office</li><li>Clear customs, receive Temporary Import Permit</li><li>Buy Azerbaijan car insurance</li><li>Charge car in Baku (CCS2 + GB/T available via Electrify.az)</li></ul>
+    </div></div>
+    </section>
+    <section class="phase" id="caucasus">
+      <div class="phase-banner" style="background-image:url('https://images.unsplash.com/photo-1565008576549-57569a49371d?w=1200&q=80')">
+        <div class="phase-banner-overlay" style="background:linear-gradient(to right, #27ae60ee, #27ae6088)">
+          <div class="phase-banner-content">
+            <span class="phase-emoji">🏔️</span>
+            <div>
+              <div class="phase-name">Phase 5 · Caucasus</div>
+              <div class="phase-sub">Azerbaijan · Georgia · Mountain roads</div>
+            </div>
+            <div class="phase-days-badge">Days 36–43</div>
+          </div>
+          <div class="photo-credit">📷 Tbilisi, Georgia</div>
+        </div>
+      </div>
+      <div class="day-grid"><div class="day-card" style="border-top:3px solid #27ae60">
+      <div class="day-title" style="color:#27ae60">Day 36 (July 6, Sun): Baku — REST DAY</div>
+      <ul><li>Final Baku exploration</li><li>Ateshgah Fire Temple — natural gas flames that have burned for centuries</li><li>Gobustan — ancient rock carvings and mud volcanoes (kids love the bubbling mud!)</li><li class="stay">🏨 Stay: Baku</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #27ae60">
+      <div class="day-title" style="color:#27ae60">Day 37 (July 7, Mon): Baku → Sheki</div>
+      <ul><li class="drive">🚗 Distance: ~320 km | Drive time: ~5 hrs</li><li class="charge">⚡ Charging: Stations along M1 highway (Azpetrol/SOCAR locations)</li><li class="stay">🏨 Stay: Sheki hotel/guesthouse</li><li class="kid">⭐ Kid highlight: Sheki Khan's Palace — stunning stained glass windows, like a kaleidoscope</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #27ae60">
+      <div class="day-title" style="color:#27ae60">Day 38 (July 8, Tue): Sheki → Tbilisi (Georgia)</div>
+      <ul><li class="drive">🚗 Distance: ~280 km | Drive time: ~4.5 hrs (including border crossing)</li><li>Border: Balakan (AZ) → Lagodekhi (GE) — note: Azerbaijan allows EXIT via land border</li><li class="charge">⚡ Charging: E-Space stations along Georgian highway</li><li class="stay">🏨 Stay: Tbilisi hotel/guesthouse (Old Town area)</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #27ae60">
+      <div class="day-title" style="color:#27ae60">Day 39 (July 9, Wed): Tbilisi — REST DAY 1</div>
+      <ul><li>Narikala Fortress — cable car up, walk down through the Old Town</li><li>Sulfur baths district (Abanotubani) — the hot springs that gave Tbilisi its name</li><li>Dry Bridge Flea Market — Soviet memorabilia, art, curiosities</li><li>Fabrika — hip food court in a converted Soviet sewing factory</li><li class="kid">⭐ Kid highlight: Cable car rides, exploring the winding Old Town streets, trying khachapuri (cheese bread) and khinkali (dumplings)</li><li class="stay">🏨 Stay: Tbilisi</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #27ae60">
+      <div class="day-title" style="color:#27ae60">Day 40 (July 10, Thu): Day Trip — Kazbegi/Stepantsminda</div>
+      <ul><li class="drive">🚗 Distance: ~150 km each way | Drive time: ~3 hrs each way</li><li>The Georgian Military Highway — one of the world's most scenic drives</li><li>Gergeti Trinity Church — perched at 2,170m with Mt. Kazbek behind it</li><li class="kid">⭐ Kid highlight: The dramatic mountain scenery, possible short hike to the church</li><li class="stay">🏨 Stay: Tbilisi (or stay overnight in Kazbegi for a more relaxed pace)</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #27ae60">
+      <div class="day-title" style="color:#27ae60">Day 41 (July 11, Fri): Tbilisi → Kutaisi</div>
+      <ul><li class="drive">🚗 Distance: ~230 km | Drive time: ~3.5 hrs</li><li class="charge">⚡ Charging: E-Space stations along S1 highway</li><li class="stay">🏨 Stay: Kutaisi hotel</li><li class="kid">⭐ Kid highlight: Prometheus Cave — illuminated stalactites, underground river boat ride!</li><li>Also: Sataplia Nature Reserve — dinosaur footprints and a glass walkway over a cliff</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #27ae60">
+      <div class="day-title" style="color:#27ae60">Day 42 (July 12, Sat): Kutaisi → Batumi</div>
+      <ul><li class="drive">🚗 Distance: ~150 km | Drive time: ~2.5 hrs</li><li class="charge">⚡ Charging: E-Space stations, Batumi has good coverage</li><li class="stay">🏨 Stay: Batumi hotel (beachfront)</li><li class="kid">⭐ Kid highlight: Batumi Boulevard — Ferris wheel, dancing fountains, beach time!</li><li>Batumi Botanical Garden — subtropical paradise on a hillside</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #27ae60">
+      <div class="day-title" style="color:#27ae60">Day 43 (July 13, Sun): Batumi → Trabzon (Turkey)</div>
+      <ul><li class="drive">🚗 Distance: ~250 km | Drive time: ~4 hrs (including border crossing)</li><li>Border: Sarpi (GE) → Sarp (TR)</li><li>Buy Turkey car insurance at border</li><li class="charge">⚡ Charging: ZES and Trugo networks begin — excellent coverage!</li><li class="stay">🏨 Stay: Trabzon hotel</li><li class="kid">⭐ Kid highlight: Sumela Monastery — clinging to a cliff face in a forested gorge (stunning!)</li></ul>
+    </div></div>
+    </section>
+    <section class="phase" id="turkey">
+      <div class="phase-banner" style="background-image:url('https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?w=1200&q=80')">
+        <div class="phase-banner-overlay" style="background:linear-gradient(to right, #2980b9ee, #2980b988)">
+          <div class="phase-banner-content">
+            <span class="phase-emoji">🇹🇷</span>
+            <div>
+              <div class="phase-name">Phase 6 · Turkey</div>
+              <div class="phase-sub">Trabzon · Cappadocia · Istanbul</div>
+            </div>
+            <div class="phase-days-badge">Days 43–53</div>
+          </div>
+          <div class="photo-credit">📷 Cappadocia Hot Air Balloons</div>
+        </div>
+      </div>
+      <div class="day-grid"><div class="day-card" style="border-top:3px solid #2980b9">
+      <div class="day-title" style="color:#2980b9">Day 44 (July 14, Mon): Trabzon → Amasya</div>
+      <ul><li class="drive">🚗 Distance: ~400 km | Drive time: ~5.5 hrs</li><li class="charge">⚡ Charging: ZES stations along the route</li><li class="stay">🏨 Stay: Amasya hotel (riverside)</li><li class="kid">⭐ Kid highlight: Amasya — "the city of princes," Ottoman houses reflected in the river, rock-cut tombs of Pontic kings visible from town</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #2980b9">
+      <div class="day-title" style="color:#2980b9">Day 45 (July 15, Tue): Amasya → Ankara</div>
+      <ul><li class="drive">🚗 Distance: ~330 km | Drive time: ~4 hrs</li><li class="charge">⚡ Charging: Multiple options in Ankara</li><li class="stay">🏨 Stay: Ankara hotel</li><li class="kid">⭐ Kid highlight: Anıtkabir (Atatürk's Mausoleum) — impressive and educational; Museum of Anatolian Civilizations — one of the world's best archaeology museums</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #2980b9">
+      <div class="day-title" style="color:#2980b9">Day 46 (July 16, Wed): Ankara → Cappadocia (Göreme)</div>
+      <ul><li class="drive">🚗 Distance: ~300 km | Drive time: ~3.5 hrs</li><li class="charge">⚡ Charging: ZES/Trugo stations in Nevşehir area</li><li class="stay">🏨 Stay: Cappadocia cave hotel (many family-friendly options in Göreme)</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #2980b9">
+      <div class="day-title" style="color:#2980b9">Day 47 (July 17, Thu): Cappadocia — REST DAY 1</div>
+      <ul><li>Early morning: HOT AIR BALLOON RIDE (book well in advance! Children must be 6+ and ~1.2m tall — your daughter qualifies!)</li><li>This will be a lifetime memory. Floating over fairy chimneys at sunrise.</li><li>Cost: ~$150-200 per person</li><li>Afternoon: Göreme Open Air Museum — cave churches with Byzantine frescoes</li><li>Evening: Explore Göreme village, pottery workshop</li><li class="kid">⭐ Kid highlight: The balloon ride. Period.</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #2980b9">
+      <div class="day-title" style="color:#2980b9">Day 48 (July 18, Fri): Cappadocia — REST DAY 2</div>
+      <ul><li>Underground cities: Derinkuyu or Kaymakli — multi-level ancient underground cities!</li><li>Kids love exploring the tunnels, rooms, and ventilation shafts</li><li>Pigeon Valley hike (easy, scenic)</li><li>ATV tour through the valleys (family-friendly options available)</li><li class="stay">🏨 Stay: Cappadocia</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #2980b9">
+      <div class="day-title" style="color:#2980b9">Day 49 (July 19, Sat): Cappadocia → Konya → Pamukkale</div>
+      <ul><li class="drive">🚗 Distance: ~530 km | Drive time: ~6 hrs (LONG DAY — consider splitting with Konya stop)</li><li>Option: Stop in Konya for lunch, visit Mevlana Museum (Whirling Dervishes)</li><li class="charge">⚡ Charging: ZES stations throughout</li><li class="stay">🏨 Stay: Pamukkale hotel</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #2980b9">
+      <div class="day-title" style="color:#2980b9">Day 50 (July 20, Sun): Pamukkale — HALF DAY</div>
+      <ul><li>Morning: Pamukkale travertine terraces — walk barefoot on the white calcium pools</li><li>Cleopatra's Antique Pool — swim among ancient Roman columns (warm mineral water)</li><li>Hierapolis ruins at the top</li><li class="kid">⭐ Kid highlight: Walking on the white "cotton castle," swimming in the ancient pool</li><li class="drive">🚗 Afternoon: Drive to Ephesus area</li><li class="drive">🚗 Distance: ~190 km | Drive time: ~2.5 hrs</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #2980b9">
+      <div class="day-title" style="color:#2980b9">Day 51 (July 21, Mon): Ephesus & Aegean Coast</div>
+      <ul><li>Morning: Ephesus ancient city — one of the best-preserved Roman cities in the world</li><li>The Library of Celsus, the Great Theatre (25,000 seats!)</li><li>Kids can imagine gladiators and chariot races</li><li>Afternoon: Beach time at Kuşadası or Pamucak Beach</li><li class="stay">🏨 Stay: Selçuk/Kuşadası</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #2980b9">
+      <div class="day-title" style="color:#2980b9">Day 52 (July 22, Tue): Aegean Coast → Bursa → Istanbul</div>
+      <ul><li class="drive">🚗 Distance: ~500 km | Drive time: ~6 hrs (with ferry shortcut across Sea of Marmara)</li><li>Option: Take the Bandırma-Yenikapı fast ferry (saves 3 hrs driving)</li><li class="charge">⚡ Charging: Excellent coverage approaching Istanbul</li><li class="stay">🏨 Stay: Istanbul hotel (Sultanahmet or Beyoğlu area)</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #2980b9">
+      <div class="day-title" style="color:#2980b9">Day 53 (July 23, Wed): Istanbul — REST DAY</div>
+      <ul><li>Hagia Sophia — 1,500 years of history in one building</li><li>Blue Mosque</li><li>Basilica Cistern — underground "sunken palace" with atmospheric lighting</li><li>Grand Bazaar — one of the world's oldest covered markets (4,000+ shops!)</li><li>Bosphorus boat cruise — see Europe and Asia from the water</li><li>Turkish ice cream show — the playful vendors are a guaranteed hit with kids</li></ul>
+    </div></div>
+    </section>
+    <section class="phase" id="eeurope">
+      <div class="phase-banner" style="background-image:url('https://images.unsplash.com/photo-1541849546-216549ae216d?w=1200&q=80')">
+        <div class="phase-banner-overlay" style="background:linear-gradient(to right, #8e44adee, #8e44ad88)">
+          <div class="phase-banner-content">
+            <span class="phase-emoji">🏰</span>
+            <div>
+              <div class="phase-name">Phase 7 · Eastern Europe</div>
+              <div class="phase-sub">Bulgaria · Romania · Hungary · Vienna</div>
+            </div>
+            <div class="phase-days-badge">Days 54–67</div>
+          </div>
+          <div class="photo-credit">📷 Budapest, Hungary</div>
+        </div>
+      </div>
+      <div class="day-grid"><div class="day-card" style="border-top:3px solid #8e44ad">
+      <div class="day-title" style="color:#8e44ad">Day 54 (July 24, Thu): Istanbul → Edirne → Plovdiv (Bulgaria)</div>
+      <ul><li class="drive">🚗 Distance: ~380 km | Drive time: ~5 hrs (including border crossing)</li><li>Border: Kapıkule (TR) → Kapitan Andreevo (BG) — can be busy, budget 1-2 hrs</li><li>Buy Bulgaria e-Vignette online before crossing (bgtoll.bg, ~€8 for 7 days)</li><li class="charge">⚡ Charging: Eldrive stations in Plovdiv (up to 200kW)</li><li class="stay">🏨 Stay: Plovdiv hotel (Old Town)</li><li class="kid">⭐ Kid highlight: Plovdiv Old Town — colorful houses, Roman amphitheater still in use</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #8e44ad">
+      <div class="day-title" style="color:#8e44ad">Day 55 (July 25, Fri): Plovdiv → Sofia</div>
+      <ul><li class="drive">🚗 Distance: ~150 km | Drive time: ~2 hrs</li><li class="charge">⚡ Charging: Tesla Supercharger + Eldrive in Sofia</li><li class="stay">🏨 Stay: Sofia hotel</li><li class="kid">⭐ Kid highlight: Muzeiko — world-class interactive science museum for kids!</li><li>South Park (Yuzhen Park) — massive playgrounds, mini-train</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #8e44ad">
+      <div class="day-title" style="color:#8e44ad">Day 56 (July 26, Sat): Sofia → Veliko Tarnovo</div>
+      <ul><li class="drive">🚗 Distance: ~220 km | Drive time: ~3 hrs</li><li class="stay">🏨 Stay: Veliko Tarnovo hotel</li><li class="kid">⭐ Kid highlight: Tsarevets Fortress — medieval fortress on a hill, "Sound and Light" show at night</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #8e44ad">
+      <div class="day-title" style="color:#8e44ad">Day 57 (July 27, Sun): Veliko Tarnovo → Bucharest (Romania)</div>
+      <ul><li class="drive">🚗 Distance: ~250 km | Drive time: ~4 hrs (including border)</li><li>Buy Romania e-Vignette online (e-roviniete.ro, ~€3 for 10 days)</li><li class="charge">⚡ Charging: Multiple options in Bucharest</li><li class="stay">🏨 Stay: Bucharest hotel</li><li class="kid">⭐ Kid highlight: Therme Bucharest — incredible indoor water park with slides</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #8e44ad">
+      <div class="day-title" style="color:#8e44ad">Day 58 (July 28, Mon): Bucharest → Brașov</div>
+      <ul><li class="drive">🚗 Distance: ~170 km | Drive time: ~2.5 hrs</li><li class="charge">⚡ Charging: Stations in Brașov</li><li class="stay">🏨 Stay: Brașov hotel (Old Town)</li><li>Afternoon: Explore Brașov Old Town, Council Square, Black Church</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #8e44ad">
+      <div class="day-title" style="color:#8e44ad">Day 59 (July 29, Tue): Brașov Area — REST DAY</div>
+      <ul><li>Bran Castle ("Dracula's Castle") — ~30 min drive</li><li>Dino Parc Râșnov — massive dinosaur-themed forest park</li><li>Libearty Bear Sanctuary (Zărnești) — world's largest brown bear sanctuary</li><li class="kid">⭐ Kid highlight: ALL of the above. This is a kid paradise day.</li><li class="stay">🏨 Stay: Brașov</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #8e44ad">
+      <div class="day-title" style="color:#8e44ad">Day 60 (July 30, Wed): Brașov → Sibiu → Cluj-Napoca</div>
+      <ul><li class="drive">🚗 Distance: ~340 km | Drive time: ~5 hrs</li><li>Stop in Sibiu: ASTRA Open-Air Museum — traditional Romanian village life</li><li class="charge">⚡ Charging: Stations along the route</li><li class="stay">🏨 Stay: Cluj-Napoca hotel</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #8e44ad">
+      <div class="day-title" style="color:#8e44ad">Day 61 (July 31, Thu): Cluj-Napoca → Budapest (Hungary)</div>
+      <ul><li class="drive">🚗 Distance: ~400 km | Drive time: ~5 hrs (including border)</li><li>Buy Hungary e-Vignette online (ematrica.nemzetiutdij.hu, ~€16 for 10 days)</li><li class="charge">⚡ Charging: Tesla Supercharger + MOL Plugee in Budapest</li><li class="stay">🏨 Stay: Budapest hotel</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #8e44ad">
+      <div class="day-title" style="color:#8e44ad">Day 62 (Aug 1, Fri): Budapest — REST DAY 1</div>
+      <ul><li>Buda Castle & Fisherman's Bastion — fairy-tale towers overlooking the Danube</li><li>Children's Railway — a train in the Buda Hills run by children!</li><li>Széchenyi Thermal Bath — family-friendly outdoor pools</li><li>Ruin bars district (Szimpla Kert) — quirky, interesting even for families during daytime</li><li class="kid">⭐ Kid highlight: Children's Railway, thermal baths</li><li class="stay">🏨 Stay: Budapest</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #8e44ad">
+      <div class="day-title" style="color:#8e44ad">Day 63 (Aug 2, Sat): Budapest — REST DAY 2</div>
+      <ul><li>Palatinus Strand on Margaret Island — wave pools, slides, thermal water</li><li>Hungarian Parliament building (exterior + river cruise)</li><li>Great Market Hall — paprika, chimney cake (kürtőskalács)</li><li class="stay">🏨 Stay: Budapest</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #8e44ad">
+      <div class="day-title" style="color:#8e44ad">Day 64 (Aug 3, Sun): Budapest → Bratislava → Vienna</div>
+      <ul><li class="drive">🚗 Distance: ~250 km | Drive time: ~3 hrs</li><li>Quick stop in Bratislava (1-2 hrs): Bratislava Castle, Old Town walk</li><li>Buy Austria e-Vignette online (asfinag.at, ~€11.50 for 10 days)</li><li class="charge">⚡ Charging: Tesla Supercharger in Vienna</li><li class="stay">🏨 Stay: Vienna hotel</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #8e44ad">
+      <div class="day-title" style="color:#8e44ad">Day 65 (Aug 4, Mon): Vienna — REST DAY 1</div>
+      <ul><li>Schönbrunn Palace & Zoo (world's oldest zoo!)</li><li>The Prater — giant Ferris wheel + amusement park</li><li class="stay">🏨 Sachertorte at Hotel Sacher (or Demel) — the famous chocolate cake</li><li class="kid">⭐ Kid highlight: Prater amusement park, Schönbrunn Zoo</li><li class="stay">🏨 Stay: Vienna</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #8e44ad">
+      <div class="day-title" style="color:#8e44ad">Day 66 (Aug 5, Tue): Vienna — REST DAY 2</div>
+      <ul><li>Haus des Meeres — aquarium in a WWII flak tower</li><li>Naschmarkt — Vienna's famous food market</li><li>Belvedere Palace gardens</li><li>Evening: If available, attend a family-friendly concert (Vienna Boys' Choir or similar)</li><li class="stay">🏨 Stay: Vienna</li></ul>
+    </div></div>
+    </section>
+    <section class="phase" id="weurope">
+      <div class="phase-banner" style="background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=80')">
+        <div class="phase-banner-overlay" style="background:linear-gradient(to right, #c0392bee, #c0392b88)">
+          <div class="phase-banner-content">
+            <span class="phase-emoji">🗼</span>
+            <div>
+              <div class="phase-name">Phase 8 · Western Europe</div>
+              <div class="phase-sub">Switzerland · Italy · France · Paris</div>
+            </div>
+            <div class="phase-days-badge">Days 67–90</div>
+          </div>
+          <div class="photo-credit">📷 Paris, France</div>
+        </div>
+      </div>
+      <div class="day-grid"><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 67 (Aug 6, Wed): Vienna → Hallstatt → Salzburg</div>
+      <ul><li class="drive">🚗 Distance: ~300 km | Drive time: ~4 hrs (scenic route via Hallstatt)</li><li>Hallstatt: Fairy-tale lakeside village, salt mine tour (kids love the underground slides!)</li><li class="charge">⚡ Charging: Tesla Supercharger in Salzburg</li><li class="stay">🏨 Stay: Salzburg hotel</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 68 (Aug 7, Thu): Salzburg</div>
+      <ul><li>Hohensalzburg Fortress — funicular ride up, panoramic views</li><li>Sound of Music locations (Mirabell Gardens, etc.)</li><li>Eisriesenwelt — world's largest ice cave (day trip, ~1 hr drive)</li><li class="kid">⭐ Kid highlight: Fortress, ice cave</li><li class="stay">🏨 Stay: Salzburg</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 69 (Aug 8, Fri): Salzburg → Innsbruck → Swiss Border</div>
+      <ul><li class="drive">🚗 Distance: ~300 km | Drive time: ~4 hrs</li><li>Quick stop in Innsbruck: Nordkette cable car for Alpine views</li><li>Enter Switzerland (buy Swiss Vignette, CHF 40 for 1 year)</li><li class="charge">⚡ Charging: Tesla Supercharger network dense throughout</li><li class="stay">🏨 Stay: Vaduz (Liechtenstein) or St. Gallen area</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 70 (Aug 9, Sat): → Lucerne</div>
+      <ul><li class="drive">🚗 Distance: ~150 km | Drive time: ~2 hrs</li><li class="stay">🏨 Stay: Lucerne hotel</li><li class="kid">⭐ Kid highlight: Swiss Transport Museum — trains, planes, automobiles, planetarium, chocolate adventure!</li><li>Chapel Bridge, Lion Monument</li><li>Lake Lucerne boat cruise</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 71 (Aug 10, Sun): Lucerne → Interlaken</div>
+      <ul><li class="drive">🚗 Distance: ~70 km | Drive time: ~1.5 hrs (scenic route)</li><li class="stay">🏨 Stay: Interlaken hotel</li><li class="kid">⭐ Kid highlight: Jungfraujoch "Top of Europe" — train to 3,454m! Snow and ice year-round.</li><li>Or: Schilthorn (James Bond mountain) — revolving restaurant at the top</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 72 (Aug 11, Mon): Interlaken — REST DAY</div>
+      <ul><li>Adventure day options:</li><li>Trümmelbach Falls — underground glacial waterfalls inside a mountain</li><li>Paragliding tandem (check age/weight requirements for daughter)</li><li>Lake Brienz boat trip + Giessbach Falls</li><li>Grindelwald First — cliff walk, mountain cart, trottibike</li><li class="kid">⭐ Kid highlight: Trümmelbach Falls, Grindelwald First activities</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 73 (Aug 12, Tue): Interlaken → Zermatt area</div>
+      <ul><li class="drive">🚗 Distance: ~150 km | Drive time: ~2.5 hrs</li><li>Note: Zermatt is car-free. Park in Täsch and take the shuttle train.</li><li class="stay">🏨 Stay: Zermatt hotel</li><li class="kid">⭐ Kid highlight: See the Matterhorn! Gornergrat railway for the best views.</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 74 (Aug 13, Wed): Zermatt → Geneva → Annecy (France)</div>
+      <ul><li class="drive">🚗 Distance: ~280 km | Drive time: ~4 hrs</li><li>Quick stop in Geneva: Jet d'Eau fountain, UN area</li><li>Enter France</li><li class="charge">⚡ Charging: Tesla Supercharger network excellent in France</li><li class="stay">🏨 Stay: Annecy hotel</li><li class="kid">⭐ Kid highlight: Annecy — "Venice of the Alps," beautiful lake, Old Town canals</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 75 (Aug 14, Thu): Annecy → Lyon</div>
+      <ul><li class="drive">🚗 Distance: ~150 km | Drive time: ~2 hrs</li><li class="stay">🏨 Stay: Lyon hotel</li><li class="kid">⭐ Kid highlight: Miniature & Cinema Museum — incredible miniature movie sets</li><li>Vieux Lyon (Old Town) — traboules (secret passageways!)</li><li>Fourvière Hill — funicular ride, Roman amphitheater</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 76 (Aug 15, Fri): Lyon → Provence (Avignon/Arles)</div>
+      <ul><li class="drive">🚗 Distance: ~230 km | Drive time: ~2.5 hrs</li><li class="stay">🏨 Stay: Avignon or Arles hotel</li><li class="kid">⭐ Kid highlight: Pont du Gard — Roman aqueduct, swimming in the river below!</li><li>Lavender fields (if still in bloom in mid-August)</li><li>Arles Roman amphitheater</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 77 (Aug 16, Sat): Provence → Nice/Monaco</div>
+      <ul><li class="drive">🚗 Distance: ~250 km | Drive time: ~3 hrs</li><li class="stay">🏨 Stay: Nice hotel</li><li class="kid">⭐ Kid highlight: Nice beach (pebble beach — bring water shoes!), Promenade des Anglais</li><li>Day trip option: Monaco — Prince's Palace, Oceanographic Museum (amazing aquarium!)</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 78 (Aug 17, Sun): Nice — REST DAY</div>
+      <ul><li>Beach day!</li><li>Nice Old Town (Vieux Nice) — ice cream, socca (chickpea pancake)</li><li>Castle Hill park — views over the bay</li><li class="stay">🏨 Stay: Nice</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 79 (Aug 18, Mon): Nice → Cinque Terre (Italy)</div>
+      <ul><li class="drive">🚗 Distance: ~330 km | Drive time: ~4 hrs</li><li>Quick detour into Italy along the Riviera</li><li class="stay">🏨 Stay: La Spezia (base for Cinque Terre)</li><li class="kid">⭐ Kid highlight: Cinque Terre — colorful villages clinging to cliffs, boat rides between towns, gelato!</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 80 (Aug 19, Tue): Cinque Terre → Pisa → Florence</div>
+      <ul><li class="drive">🚗 Distance: ~200 km | Drive time: ~3 hrs</li><li>Quick stop in Pisa: Leaning Tower photo (kids love the "holding up the tower" pose!)</li><li class="charge">⚡ Charging: Tesla Supercharger in Florence</li><li class="stay">🏨 Stay: Florence hotel</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 81 (Aug 20, Wed): Florence — REST DAY</div>
+      <ul><li>Uffizi Gallery (book skip-the-line tickets; focus on a few key works with kids)</li><li>Ponte Vecchio — the bridge of gold shops</li><li>Piazzale Michelangelo — sunset viewpoint</li><li>Gelato tour — Florence has the best gelato in the world</li><li class="kid">⭐ Kid highlight: Gelato, climbing the Duomo dome (463 steps!), leather market shopping</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 82 (Aug 21, Thu): Florence → Milan → Lake Como</div>
+      <ul><li class="drive">🚗 Distance: ~350 km | Drive time: ~4.5 hrs</li><li>Quick Milan stop: Duomo rooftop walk</li><li class="charge">⚡ Charging: Tesla Supercharger in Como</li><li class="stay">🏨 Stay: Lake Como hotel</li><li class="kid">⭐ Kid highlight: Lake Como boat ride, Bellagio village</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 83 (Aug 22, Fri): Lake Como → Chamonix → Geneva area</div>
+      <ul><li class="drive">🚗 Distance: ~250 km | Drive time: ~4 hrs (via Mont Blanc tunnel)</li><li>Chamonix: Aiguille du Midi cable car (3,842m — breathtaking!)</li><li class="stay">🏨 Stay: Chamonix or continue toward France</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 84 (Aug 23, Sat): → Dijon → Paris</div>
+      <ul><li class="drive">🚗 Distance: ~470 km | Drive time: ~5 hrs</li><li class="charge">⚡ Charging: Tesla Supercharger along A6 (Autoroute du Soleil)</li><li class="stay">🏨 Stay: Paris hotel</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 85 (Aug 24, Sun): Paris — REST DAY 1</div>
+      <ul><li>Eiffel Tower (book tickets months in advance!)</li><li>Seine river cruise</li><li>Champs-Élysées walk</li><li class="kid">⭐ Kid highlight: Eiffel Tower, crêpes from street vendors</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 86 (Aug 25, Mon): Paris — REST DAY 2</div>
+      <ul><li>Louvre Museum (focus on Mona Lisa, Egyptian section, Venus de Milo — don't try to see everything!)</li><li>Notre-Dame (exterior, still under restoration)</li><li>Luxembourg Gardens — sailboat pond, playground, puppet shows</li><li class="kid">⭐ Kid highlight: Luxembourg Gardens sailboat pond, Louvre treasure hunt</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 87 (Aug 26, Tue): Paris — REST DAY 3</div>
+      <ul><li>Disneyland Paris! (Full day)</li><li class="kid">⭐ Kid highlight: Obviously!</li></ul>
+    </div><div class="day-card" style="border-top:3px solid #c0392b">
+      <div class="day-title" style="color:#c0392b">Day 88 (Aug 27, Wed): Paris — REST DAY 4 / Versailles</div>
+      <ul><li>Day trip to Versailles — Palace + Gardens (rent a golf cart or bikes for the gardens)</li><li>Or: Musée des Arts et Métiers (science/technology museum)</li><li class="stay">🏨 Stay: Paris</li><li>Buffer days for any delays, extra exploration, or shipping the car home</li><li>Options for ending the trip:</li><li>Ship the car from a European port (Le Havre, Hamburg, or Rotterdam) back to China via RoRo shipping (~4-6 weeks, ~$3,000-5,000)</li></ul>
+    </div></div>
+    </section></div>
+
+
+<!-- Progress Tracker -->
+<div class="tracker-section" id="tracker">
+  <div class="tracker-hero">
+    <h2>🎯 Trip Preparation Tracker</h2>
+    <p>Check off each task as you complete it. Progress is saved automatically in your browser.</p>
+    <div class="master-bar-wrap">
+      <div class="master-bar" id="master-bar" style="width:0%"></div>
+    </div>
+    <div class="master-stats">
+      <div class="master-stat"><strong id="master-pct">0%</strong>Overall Progress</div>
+      <div class="master-stat"><strong id="master-done">0 / 58 tasks done</strong>Keep going!</div>
+    </div>
+  </div>
+  <div id="confetti-msg" class="confetti-msg">🎉 All done! You're ready for the adventure of a lifetime! 🚗⚡🌍</div>
+  <div class="tracker-groups"><div class="tracker-group">
+      <div class="tg-header" style="background:#e74c3c" onclick="toggleGroup('docs')">
+        <span class="tg-emoji">📋</span>
+        <span class="tg-title">Documents & Visas</span>
+        <span class="tg-badge" id="badge-docs">0 / 10</span>
+      </div>
+      <div class="tg-bar-wrap"><div class="tg-bar" id="bar-docs" style="width:0%"></div></div>
+      <div class="tg-body" id="body-docs"><div class="task-item" id="ti-d1" onclick="toggleTask('d1')">
+          <div class="task-cb" id="cb-d1"></div>
+          <div class="task-text">Apply for Schengen visa at VFS Global Hangzhou</div>
+          <div class="task-meta"><span class="task-urgent">🔴 Urgent</span><span class="task-deadline">📅 Apr 26</span></div>
+        </div><div class="task-item" id="ti-d2" onclick="toggleTask('d2')">
+          <div class="task-cb" id="cb-d2"></div>
+          <div class="task-text">Get Chinese driving license translated to Russian (notarized)</div>
+          <div class="task-meta"><span class="task-urgent">🔴 Urgent</span><span class="task-deadline">📅 Apr 26</span></div>
+        </div><div class="task-item" id="ti-d3" onclick="toggleTask('d3')">
+          <div class="task-cb" id="cb-d3"></div>
+          <div class="task-text">Get Chinese driving license translated to English (notarized)</div>
+          <div class="task-meta"><span class="task-urgent">🔴 Urgent</span><span class="task-deadline">📅 Apr 26</span></div>
+        </div><div class="task-item" id="ti-d4" onclick="toggleTask('d4')">
+          <div class="task-cb" id="cb-d4"></div>
+          <div class="task-text">Get Chinese driving license translated to German (notarized)</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 5</span></div>
+        </div><div class="task-item" id="ti-d5" onclick="toggleTask('d5')">
+          <div class="task-cb" id="cb-d5"></div>
+          <div class="task-text">Apply for Azerbaijan ASAN e-Visa</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div><div class="task-item" id="ti-d6" onclick="toggleTask('d6')">
+          <div class="task-cb" id="cb-d6"></div>
+          <div class="task-text">Apply for Carnet de Passages (CPD) via CAA China</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div><div class="task-item" id="ti-d7" onclick="toggleTask('d7')">
+          <div class="task-cb" id="cb-d7"></div>
+          <div class="task-text">Check passport validity (must be valid until Feb 2027+)</div>
+          <div class="task-meta"><span class="task-urgent">🔴 Urgent</span><span class="task-deadline">📅 Apr 26</span></div>
+        </div><div class="task-item" id="ti-d8" onclick="toggleTask('d8')">
+          <div class="task-cb" id="cb-d8"></div>
+          <div class="task-text">Check daughter's passport validity</div>
+          <div class="task-meta"><span class="task-urgent">🔴 Urgent</span><span class="task-deadline">📅 Apr 26</span></div>
+        </div><div class="task-item" id="ti-d9" onclick="toggleTask('d9')">
+          <div class="task-cb" id="cb-d9"></div>
+          <div class="task-text">Prepare vehicle 行驶证 (original, not copy)</div>
+          
+        </div><div class="task-item" id="ti-d10" onclick="toggleTask('d10')">
+          <div class="task-cb" id="cb-d10"></div>
+          <div class="task-text">Get school travel consent letter for daughter</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div></div>
+    </div><div class="tracker-group">
+      <div class="tg-header" style="background:#27ae60" onclick="toggleGroup('ev')">
+        <span class="tg-emoji">⚡</span>
+        <span class="tg-title">EV & Charging Prep</span>
+        <span class="tg-badge" id="badge-ev">0 / 8</span>
+      </div>
+      <div class="tg-bar-wrap"><div class="tg-bar" id="bar-ev" style="width:0%"></div></div>
+      <div class="tg-body" id="body-ev"><div class="task-item" id="ti-e1" onclick="toggleTask('e1')">
+          <div class="task-cb" id="cb-e1"></div>
+          <div class="task-text">Buy GB/T → CCS2 active DC adapter (WUFEN or Setec brand)</div>
+          <div class="task-meta"><span class="task-urgent">🔴 Urgent</span><span class="task-deadline">📅 May 15</span></div>
+        </div><div class="task-item" id="ti-e2" onclick="toggleTask('e2')">
+          <div class="task-cb" id="cb-e2"></div>
+          <div class="task-text">Buy GB/T → Type 2 AC adapter</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div><div class="task-item" id="ti-e3" onclick="toggleTask('e3')">
+          <div class="task-cb" id="cb-e3"></div>
+          <div class="task-text">Buy portable 220V/32A mobile charger with multi-plug heads</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div><div class="task-item" id="ti-e4" onclick="toggleTask('e4')">
+          <div class="task-cb" id="cb-e4"></div>
+          <div class="task-text">Install and configure ABRP app with full route</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-e5" onclick="toggleTask('e5')">
+          <div class="task-cb" id="cb-e5"></div>
+          <div class="task-text">Subscribe to PlugShare Premium</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-e6" onclick="toggleTask('e6')">
+          <div class="task-cb" id="cb-e6"></div>
+          <div class="task-text">Download offline maps: Maps.me / OsmAnd for Central Asia</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-e7" onclick="toggleTask('e7')">
+          <div class="task-cb" id="cb-e7"></div>
+          <div class="task-text">Download offline maps for Turkey and Europe</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-e8" onclick="toggleTask('e8')">
+          <div class="task-cb" id="cb-e8"></div>
+          <div class="task-text">Research and note charging stops for Kazakhstan dead zone (Aktobe→Aktau)</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div></div>
+    </div><div class="tracker-group">
+      <div class="tg-header" style="background:#2980b9" onclick="toggleGroup('car')">
+        <span class="tg-emoji">🚗</span>
+        <span class="tg-title">Car Preparation</span>
+        <span class="tg-badge" id="badge-car">0 / 7</span>
+      </div>
+      <div class="tg-bar-wrap"><div class="tg-bar" id="bar-car" style="width:0%"></div></div>
+      <div class="tg-body" id="body-car"><div class="task-item" id="ti-c1" onclick="toggleTask('c1')">
+          <div class="task-cb" id="cb-c1"></div>
+          <div class="task-text">Book Tesla full service inspection</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div><div class="task-item" id="ti-c2" onclick="toggleTask('c2')">
+          <div class="task-cb" id="cb-c2"></div>
+          <div class="task-text">Buy and fit full-size spare tire</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-c3" onclick="toggleTask('c3')">
+          <div class="task-cb" id="cb-c3"></div>
+          <div class="task-text">Install CHN nationality sticker on rear of car</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-c4" onclick="toggleTask('c4')">
+          <div class="task-cb" id="cb-c4"></div>
+          <div class="task-text">Install dash cam</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-c5" onclick="toggleTask('c5')">
+          <div class="task-cb" id="cb-c5"></div>
+          <div class="task-text">Buy first aid kit for the car</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-c6" onclick="toggleTask('c6')">
+          <div class="task-cb" id="cb-c6"></div>
+          <div class="task-text">Test Tesla Camp Mode setup (mattress, ventilation)</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-c7" onclick="toggleTask('c7')">
+          <div class="task-cb" id="cb-c7"></div>
+          <div class="task-text">Notify bank of international travel (card won't be blocked)</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div></div>
+    </div><div class="tracker-group">
+      <div class="tg-header" style="background:#8e44ad" onclick="toggleGroup('insurance')">
+        <span class="tg-emoji">🛡️</span>
+        <span class="tg-title">Insurance & Finance</span>
+        <span class="tg-badge" id="badge-insurance">0 / 7</span>
+      </div>
+      <div class="tg-bar-wrap"><div class="tg-bar" id="bar-insurance" style="width:0%"></div></div>
+      <div class="tg-body" id="body-insurance"><div class="task-item" id="ti-i1" onclick="toggleTask('i1')">
+          <div class="task-cb" id="cb-i1"></div>
+          <div class="task-text">Buy 3-month international travel insurance (medical + roadside)</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-i2" onclick="toggleTask('i2')">
+          <div class="task-cb" id="cb-i2"></div>
+          <div class="task-text">Get international credit card with no foreign transaction fees</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div><div class="task-item" id="ti-i3" onclick="toggleTask('i3')">
+          <div class="task-cb" id="cb-i3"></div>
+          <div class="task-text">Prepare USD cash for Central Asia ($500–800)</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-i4" onclick="toggleTask('i4')">
+          <div class="task-cb" id="cb-i4"></div>
+          <div class="task-text">Prepare EUR cash for Europe (€300–500)</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-i5" onclick="toggleTask('i5')">
+          <div class="task-cb" id="cb-i5"></div>
+          <div class="task-text">Note: Kazakhstan OGPO insurance — buy at border (~$40)</div>
+          
+        </div><div class="task-item" id="ti-i6" onclick="toggleTask('i6')">
+          <div class="task-cb" id="cb-i6"></div>
+          <div class="task-text">Note: Uzbekistan insurance — buy at border crossing</div>
+          
+        </div><div class="task-item" id="ti-i7" onclick="toggleTask('i7')">
+          <div class="task-cb" id="cb-i7"></div>
+          <div class="task-text">Note: Europe frontier insurance — buy at first EU border entry</div>
+          
+        </div></div>
+    </div><div class="tracker-group">
+      <div class="tg-header" style="background:#1abc9c" onclick="toggleGroup('ferry')">
+        <span class="tg-emoji">⛴️</span>
+        <span class="tg-title">Caspian Ferry & Borders</span>
+        <span class="tg-badge" id="badge-ferry">0 / 6</span>
+      </div>
+      <div class="tg-bar-wrap"><div class="tg-bar" id="bar-ferry" style="width:0%"></div></div>
+      <div class="tg-body" id="body-ferry"><div class="task-item" id="ti-f1" onclick="toggleTask('f1')">
+          <div class="task-cb" id="cb-f1"></div>
+          <div class="task-text">Register on ASCO Cabinet (cabinet.asco.az) for Caspian ferry</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div><div class="task-item" id="ti-f2" onclick="toggleTask('f2')">
+          <div class="task-cb" id="cb-f2"></div>
+          <div class="task-text">Research Aktau port cargo shipping procedure for Tesla</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div><div class="task-item" id="ti-f3" onclick="toggleTask('f3')">
+          <div class="task-cb" id="cb-f3"></div>
+          <div class="task-text">Book Aktau → Baku cargo ferry slot (Kuryk port)</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-f4" onclick="toggleTask('f4')">
+          <div class="task-cb" id="cb-f4"></div>
+          <div class="task-text">Book flight Aktau → Baku (fly while car is on ferry)</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-f5" onclick="toggleTask('f5')">
+          <div class="task-cb" id="cb-f5"></div>
+          <div class="task-text">Confirm Azerbaijan border status for June 2026</div>
+          <div class="task-meta"><span class="task-urgent">🔴 Urgent</span><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-f6" onclick="toggleTask('f6')">
+          <div class="task-cb" id="cb-f6"></div>
+          <div class="task-text">Research Khorgos border crossing procedure for Chinese car</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div></div>
+    </div><div class="tracker-group">
+      <div class="tg-header" style="background:#e67e22" onclick="toggleGroup('bookings')">
+        <span class="tg-emoji">🏨</span>
+        <span class="tg-title">Bookings & Activities</span>
+        <span class="tg-badge" id="badge-bookings">0 / 7</span>
+      </div>
+      <div class="tg-bar-wrap"><div class="tg-bar" id="bar-bookings" style="width:0%"></div></div>
+      <div class="tg-body" id="body-bookings"><div class="task-item" id="ti-b1" onclick="toggleTask('b1')">
+          <div class="task-cb" id="cb-b1"></div>
+          <div class="task-text">Pre-book Terracotta Warriors tickets (Xi'an) — sells out fast</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div><div class="task-item" id="ti-b2" onclick="toggleTask('b2')">
+          <div class="task-cb" id="cb-b2"></div>
+          <div class="task-text">Pre-book Cappadocia hot air balloon (Göreme, Turkey)</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div><div class="task-item" id="ti-b3" onclick="toggleTask('b3')">
+          <div class="task-cb" id="cb-b3"></div>
+          <div class="task-text">Pre-book Disneyland Paris 🎢</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div><div class="task-item" id="ti-b4" onclick="toggleTask('b4')">
+          <div class="task-cb" id="cb-b4"></div>
+          <div class="task-text">Book first 2–3 nights in Almaty, Kazakhstan</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-b5" onclick="toggleTask('b5')">
+          <div class="task-cb" id="cb-b5"></div>
+          <div class="task-text">Book accommodation in Samarkand (Silk Road guesthouses fill up)</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-b6" onclick="toggleTask('b6')">
+          <div class="task-cb" id="cb-b6"></div>
+          <div class="task-text">Book accommodation in Tbilisi, Georgia</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-b7" onclick="toggleTask('b7')">
+          <div class="task-cb" id="cb-b7"></div>
+          <div class="task-text">Book accommodation in Istanbul (at least first night)</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div></div>
+    </div><div class="tracker-group">
+      <div class="tg-header" style="background:#e91e63" onclick="toggleGroup('daughter')">
+        <span class="tg-emoji">👧</span>
+        <span class="tg-title">For Your Daughter</span>
+        <span class="tg-badge" id="badge-daughter">0 / 6</span>
+      </div>
+      <div class="tg-bar-wrap"><div class="tg-bar" id="bar-daughter" style="width:0%"></div></div>
+      <div class="tg-body" id="body-daughter"><div class="task-item" id="ti-k1" onclick="toggleTask('k1')">
+          <div class="task-cb" id="cb-k1"></div>
+          <div class="task-text">Tell her about the trip and get her excited! 🌍</div>
+          <div class="task-meta"><span class="task-urgent">🔴 Urgent</span><span class="task-deadline">📅 Now!</span></div>
+        </div><div class="task-item" id="ti-k2" onclick="toggleTask('k2')">
+          <div class="task-cb" id="cb-k2"></div>
+          <div class="task-text">Buy her a travel journal / scrapbook</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div><div class="task-item" id="ti-k3" onclick="toggleTask('k3')">
+          <div class="task-cb" id="cb-k3"></div>
+          <div class="task-text">Download her favourite shows/movies for long drives</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 25</span></div>
+        </div><div class="task-item" id="ti-k4" onclick="toggleTask('k4')">
+          <div class="task-cb" id="cb-k4"></div>
+          <div class="task-text">Pack her favourite snacks for the road</div>
+          <div class="task-meta"><span class="task-deadline">📅 Jun 1</span></div>
+        </div><div class="task-item" id="ti-k5" onclick="toggleTask('k5')">
+          <div class="task-cb" id="cb-k5"></div>
+          <div class="task-text">Let her pick 3 things she most wants to see on the trip</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 1</span></div>
+        </div><div class="task-item" id="ti-k6" onclick="toggleTask('k6')">
+          <div class="task-cb" id="cb-k6"></div>
+          <div class="task-text">Camel ride at Mingsha Mountain — pre-research booking</div>
+          <div class="task-meta"><span class="task-deadline">📅 May 15</span></div>
+        </div></div>
+    </div><div class="tracker-group">
+      <div class="tg-header" style="background:#c0392b" onclick="toggleGroup('final')">
+        <span class="tg-emoji">🎯</span>
+        <span class="tg-title">Final Week (June 1)</span>
+        <span class="tg-badge" id="badge-final">0 / 7</span>
+      </div>
+      <div class="tg-bar-wrap"><div class="tg-bar" id="bar-final" style="width:0%"></div></div>
+      <div class="tg-body" id="body-final"><div class="task-item" id="ti-z1" onclick="toggleTask('z1')">
+          <div class="task-cb" id="cb-z1"></div>
+          <div class="task-text">All documents collected in one folder/envelope</div>
+          <div class="task-meta"><span class="task-deadline">📅 Jun 1</span></div>
+        </div><div class="task-item" id="ti-z2" onclick="toggleTask('z2')">
+          <div class="task-cb" id="cb-z2"></div>
+          <div class="task-text">Tesla charged to 100%</div>
+          <div class="task-meta"><span class="task-deadline">📅 Jun 1</span></div>
+        </div><div class="task-item" id="ti-z3" onclick="toggleTask('z3')">
+          <div class="task-cb" id="cb-z3"></div>
+          <div class="task-text">All adapters and charging cables packed</div>
+          <div class="task-meta"><span class="task-deadline">📅 Jun 1</span></div>
+        </div><div class="task-item" id="ti-z4" onclick="toggleTask('z4')">
+          <div class="task-cb" id="cb-z4"></div>
+          <div class="task-text">Offline maps downloaded and tested</div>
+          <div class="task-meta"><span class="task-deadline">📅 Jun 1</span></div>
+        </div><div class="task-item" id="ti-z5" onclick="toggleTask('z5')">
+          <div class="task-cb" id="cb-z5"></div>
+          <div class="task-text">Emergency contacts saved (embassies, roadside assist)</div>
+          <div class="task-meta"><span class="task-deadline">📅 Jun 1</span></div>
+        </div><div class="task-item" id="ti-z6" onclick="toggleTask('z6')">
+          <div class="task-cb" id="cb-z6"></div>
+          <div class="task-text">First night accommodation confirmed</div>
+          <div class="task-meta"><span class="task-deadline">📅 Jun 1</span></div>
+        </div><div class="task-item" id="ti-z7" onclick="toggleTask('z7')">
+          <div class="task-cb" id="cb-z7"></div>
+          <div class="task-text">Take a deep breath — the adventure begins! 🚗⚡</div>
+          <div class="task-meta"><span class="task-deadline">📅 Jun 1</span></div>
+        </div></div>
+    </div></div>
+</div>
+<script>
+const GROUPS = [{"id": "docs", "total": 10, "tasks": ["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8", "d9", "d10"]}, {"id": "ev", "total": 8, "tasks": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]}, {"id": "car", "total": 7, "tasks": ["c1", "c2", "c3", "c4", "c5", "c6", "c7"]}, {"id": "insurance", "total": 7, "tasks": ["i1", "i2", "i3", "i4", "i5", "i6", "i7"]}, {"id": "ferry", "total": 6, "tasks": ["f1", "f2", "f3", "f4", "f5", "f6"]}, {"id": "bookings", "total": 7, "tasks": ["b1", "b2", "b3", "b4", "b5", "b6", "b7"]}, {"id": "daughter", "total": 6, "tasks": ["k1", "k2", "k3", "k4", "k5", "k6"]}, {"id": "final", "total": 7, "tasks": ["z1", "z2", "z3", "z4", "z5", "z6", "z7"]}];
+const ALL_IDS = ["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8", "d9", "d10", "e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "i1", "i2", "i3", "i4", "i5", "i6", "i7", "f1", "f2", "f3", "f4", "f5", "f6", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "k1", "k2", "k3", "k4", "k5", "k6", "z1", "z2", "z3", "z4", "z5", "z6", "z7"];
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem('silkroad_checklist') || '{}'); } catch(e) { return {}; }
+}
+function saveState(state) {
+  localStorage.setItem('silkroad_checklist', JSON.stringify(state));
+}
+
+function toggleTask(id) {
+  const state = loadState();
+  state[id] = !state[id];
+  saveState(state);
+  renderAll(state);
+}
+
+function toggleGroup(gid) {
+  const body = document.getElementById('body-' + gid);
+  body.classList.toggle('collapsed');
+}
+
+function renderAll(state) {
+  let totalDone = 0;
+  ALL_IDS.forEach(id => {
+    const item = document.getElementById('ti-' + id);
+    const cb = document.getElementById('cb-' + id);
+    if (!item) return;
+    if (state[id]) {
+      item.classList.add('done');
+      totalDone++;
+    } else {
+      item.classList.remove('done');
+    }
+  });
+
+  GROUPS.forEach(g => {
+    const done = g.tasks.filter(id => state[id]).length;
+    const pct = Math.round(done / g.total * 100);
+    const badge = document.getElementById('badge-' + g.id);
+    const bar = document.getElementById('bar-' + g.id);
+    if (badge) badge.textContent = done + ' / ' + g.total;
+    if (bar) bar.style.width = pct + '%';
+  });
+
+  const totalTasks = ALL_IDS.length;
+  const masterPct = Math.round(totalDone / totalTasks * 100);
+  const masterBar = document.getElementById('master-bar');
+  const masterPctEl = document.getElementById('master-pct');
+  const masterDoneEl = document.getElementById('master-done');
+  if (masterBar) masterBar.style.width = masterPct + '%';
+  if (masterPctEl) masterPctEl.textContent = masterPct + '%';
+  if (masterDoneEl) masterDoneEl.textContent = totalDone + ' / ' + totalTasks + ' tasks done';
+
+  const confetti = document.getElementById('confetti-msg');
+  if (confetti) confetti.style.display = masterPct === 100 ? 'block' : 'none';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderAll(loadState());
+});
+</script>
+
+<!-- Budget -->
+<div class="budget-section" id="budget">
+  <div class="section-title">💰 Budget Estimate</div>
+  <div class="budget-grid">
+    <div class="budget-card"><div class="cat">🏨 Accommodation</div><div class="range">$4,500–$6,500</div></div>
+    <div class="budget-card"><div class="cat">🍜 Food &amp; Drinks</div><div class="range">$2,500–$3,500</div></div>
+    <div class="budget-card"><div class="cat">⚡ EV Charging</div><div class="range">$400–$600</div></div>
+    <div class="budget-card"><div class="cat">🛂 Visas &amp; Permits</div><div class="range">$500–$700</div></div>
+    <div class="budget-card"><div class="cat">⛴️ Caspian Ferry</div><div class="range">$400–$600</div></div>
+    <div class="budget-card"><div class="cat">🏥 Travel Insurance</div><div class="range">$800–$1,200</div></div>
+    <div class="budget-card"><div class="cat">🎡 Activities</div><div class="range">$1,500–$2,500</div></div>
+    <div class="budget-card"><div class="cat">🛣️ Tolls &amp; Misc</div><div class="range">$900–$1,300</div></div>
+  </div>
+  <div class="budget-total">
+    <div class="tot-label">Recommended Total Budget (2 people · 90 days)</div>
+    <div class="tot-val">~$20,000</div>
+    <div class="tot-cny">≈ ¥145,000 RMB</div>
+  </div>
+</div>
+
+<!-- Checklist -->
+<div class="checklist-section" id="checklist">
+  <div class="section-title">✅ Pre-Departure Checklist</div>
+  <div class="checklist-grid">
+    <div class="checklist-card">
+      <h3>📋 Documents</h3>
+      <ul>
+        <li>Schengen visa — apply 3 months early</li>
+        <li>Turkey — visa-free from Jan 2026 ✓</li>
+        <li>Azerbaijan ASAN e-Visa</li>
+        <li>Driving license + notarized translations (Russian, English, German)</li>
+        <li>Carnet de Passages (CPD) from CAA China</li>
+        <li>Daughter's passport + birth certificate</li>
+        <li>Vehicle 行驶证 (original)</li>
+        <li>Temporary export declaration</li>
+      </ul>
+    </div>
+    <div class="checklist-card">
+      <h3>⚡ EV Equipment</h3>
+      <ul>
+        <li>GB/T → CCS2 active DC adapter (WUFEN/Setec)</li>
+        <li>GB/T → Type 2 AC adapter</li>
+        <li>Portable 220V/32A mobile charger</li>
+        <li>Multi-plug heads (Schuko, CEE blue, CEE red)</li>
+        <li>ABRP app — route planned for EV</li>
+        <li>PlugShare premium subscription</li>
+        <li>Offline maps downloaded (Maps.me / OsmAnd)</li>
+      </ul>
+    </div>
+    <div class="checklist-card">
+      <h3>🚗 Car Preparation</h3>
+      <ul>
+        <li>Full Tesla service inspection</li>
+        <li>Full-size spare tire</li>
+        <li>First aid kit</li>
+        <li>Camping mattress (Tesla Camp Mode)</li>
+        <li>CHN nationality sticker (rear of car)</li>
+        <li>Dash cam installed</li>
+        <li>Notify bank of international travel</li>
+      </ul>
+    </div>
+    <div class="checklist-card">
+      <h3>💰 Insurance &amp; Finance</h3>
+      <ul>
+        <li>3-month international travel insurance</li>
+        <li>Kazakhstan OGPO insurance (buy at border ~$40)</li>
+        <li>Uzbekistan insurance (buy at border)</li>
+        <li>Europe frontier insurance (first EU border)</li>
+        <li>International credit card — no FX fees</li>
+        <li>USD cash for Central Asia ($500–800)</li>
+        <li>EUR cash for Europe (€300–500)</li>
+      </ul>
+    </div>
+    <div class="checklist-card">
+      <h3>👧 For Your Daughter</h3>
+      <ul>
+        <li>Pre-book Terracotta Warriors tickets (Xi'an)</li>
+        <li>Pre-book Cappadocia hot air balloon</li>
+        <li>Pre-book Disneyland Paris 🎢</li>
+        <li>Camel ride at Mingsha Mountain (Dunhuang)</li>
+        <li>Travel journal / scrapbook for the trip</li>
+        <li>Download offline entertainment for long drives</li>
+        <li>School travel consent letter if needed</li>
+      </ul>
+    </div>
+    <div class="checklist-card">
+      <h3>📅 Preparation Timeline</h3>
+      <ul>
+        <li>April 26 — Schengen visa application</li>
+        <li>April 26 — Driving license translations</li>
+        <li>May 5 — Gather Schengen documents</li>
+        <li>May 15 — CPD application via CAA</li>
+        <li>May 15 — Tesla full service</li>
+        <li>May 25 — Travel insurance + ferry booking</li>
+        <li>June 1 — Departure day! 🎉</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p style="font-size:28px;margin-bottom:12px">🚗⚡🗺️</p>
+  <p><strong>Silk Road by Tesla</strong> · Ming &amp; Daughter · June–August 2026</p>
+  <p style="margin-top:8px">一路平安 <span class="heart">♥</span> Safe travels <span class="heart">♥</span> Bon voyage</p>
+  <p style="margin-top:12px;font-size:11px">Prepared April 2026. Verify all border statuses, visa requirements and charging infrastructure before departure.<br>
+  Photos courtesy of <a href="https://unsplash.com" style="color:rgba(255,255,255,0.4)">Unsplash</a>.</p>
+</div>
+
+</body>
+</html>
